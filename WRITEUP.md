@@ -157,19 +157,38 @@ How many lookups will the agent make per claim, on average? Why?
 Ask Claude to paste the report of your full run, from `runs/part2/report.txt`, into the empty block below.
 
 ```
+Share of claims where the verdict matched the label:
+
+                          no-tools  one-search       agent
+HoVer, 2 articles         20/34       16/34       19/34   
+HoVer, 3 articles         23/33       17/33       25/33   
+HoVer, 4 articles         18/33       17/33       21/33   
+All                       61/100      50/100      65/100  
+
+HoVer, supported          15/50        1/50       24/50   
+HoVer, not supported      46/50       49/50       41/50   
+
+Average per claim:
+
+                         lookups   seconds
+no-tools                     0.0       4.8
+one-search                   2.0       4.8
+agent                        5.3      10.0
+
+1 runs gave no verdict (for example a refusal, or out of lookups). They count as wrong. The results viewer lists them on this run's page, under "Claims with no verdict, or that stopped with an error".
 ```
 
 How do the results compare with your predictions? Where were you furthest off? Use the numbers from your run, by number of articles.
 
->
+> My predictions were considerably more pessimistic, since I went as far as estimating less than 5% accuracy on the HoVer 4 articles for the no-tools, but the accuracy was of 18/33, which is over 50%.
 
 Does the gap between the agent and the one-search baseline grow with the number of articles? What in the claims or the traces explains what you see?
 
->
+> There is no clear relationship between the number of articles and the gap between the agent and the one-search baseline. For two articles, there is a gap of 3; for three articles, the gap is 8; but for four articles , the gap was 4. What remains consistent is that the agent performs better than the one-search across all article counts. 
 
 The no-tools baseline read nothing. How did it do, and what does that tell you about these claims?
 
->
+> It did way better than I was expecting, in fact, it perform overall better than the one-search baseline. This might suggest that the claims are in some way embedded into the training data of the LLM behind it. 
 
 ## 2b. Check the evidence yourself
 
@@ -177,19 +196,19 @@ Fill in one row for each of the first five claims in your full run, in the order
 
 | # | Claim (first few words) | Agent's verdict | Matched the dataset's label? | Does the quoted evidence support that verdict? | Why or why not |
 |---|---|---|---|---|---|
-| 1 | | | | | |
-| 2 | | | | | |
-| 3 | | | | | |
-| 4 | | | | | |
-| 5 | | | | | |
+| 1 | Gregg Rolie and Rob Tyner...  | refuted | no | no | It states that Gregg Rolie is an American Keyboardist, and it seems that the American label throws it off. |
+| 2 | Patrick Mercer was suspended...| refuted | no | partially | It misreads the fact that he was suspended and then resigned as if he had not been suspended at all; it is able to identify the other parts as supported. |
+| 3 | Queen Medb of Connacht made... | supported | yes | no | It cites that the invasion was opposed by an Ulster hero, and that a dielect of Scot is spoken in the Ulster area; it assumes that the invasion took place in Ulster, which is not explicitly mentioned. |
+| 4 | John McTiernan is the director... | refuted | yes | yes | It properly identifies that the director is correct, but there is missing mention of one of the purported star actors. |
+| 5 | The Formula One World Champion... | refuted | no | yes | Correctly identifies that the winners of the 1963 Formula One World Championship and the Lombank Trophy of the same year are different people. |
 
 Of the five, how many matched the dataset's label, and for how many of those does the quoted evidence support the verdict?
 
->
+> Two matched the label, and the quoted evidence didn't completely support the veredict in either.
 
 Is accuracy alone a good measure of this agent? Why or why not?
 
->
+> It is clearly not, because the reasoning behind a given verdict could be erroneous, even if the verdict is correct. A good measure would pair the accuracy with some analysis of the given evidence.
 
 # Part 3 (extra credit): Why the agent fails, and one change
 

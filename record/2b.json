@@ -1,0 +1,49 @@
+{
+  "step": "2b",
+  "title": "Check the evidence yourself",
+  "session_id": null,
+  "conversations": [
+    "2fa15449-3156-49ac-bd65-32e910a9e3b8"
+  ],
+  "complete": true,
+  "checkpoints": [
+    {
+      "text": "Your table and answers are in WRITEUP.md",
+      "reached": true
+    }
+  ],
+  "answers": [
+    {
+      "question": "Fill in one row for each of the first five claims in your full run, in the order of the claims file, where the agent's verdict is *supported* or *refuted*.",
+      "answer": "1 | Gregg Rolie and Rob Tyner... | refuted | no | no | It states that Gregg Rolie is an American Keyboardist, and it seems that the American label throws it off.\n2 | Patrick Mercer was suspended... | refuted | no | partially | It misreads the fact that he was suspended and then resigned as if he had not been suspended at all; it is able to identify the other parts as supported.\n3 | Queen Medb of Connacht made... | supported | yes | no | It cites that the invasion was opposed by an Ulster hero, and that a dielect of Scot is spoken in the Ulster area; it assumes that the invasion took place in Ulster, which is not explicitly mentioned.\n4 | John McTiernan is the director... | refuted | yes | yes | It properly identifies that the director is correct, but there is missing mention of one of the purported star actors.\n5 | The Formula One World Champion... | refuted | no | yes | Correctly identifies that the winners of the 1963 Formula One World Championship and the Lombank Trophy of the same year are different people.",
+      "written_by": "the student"
+    },
+    {
+      "question": "Of the five, how many matched the dataset's label, and for how many of those does the quoted evidence support the verdict?",
+      "answer": "Two matched the label, and the quoted evidence didn't completely support the veredict in either.",
+      "written_by": "the student"
+    },
+    {
+      "question": "Is accuracy alone a good measure of this agent? Why or why not?",
+      "answer": "It is clearly not, because the reasoning behind a given verdict could be erroneous, even if the verdict is correct. A good measure would pair the accuracy with some analysis of the given evidence.",
+      "written_by": "the student"
+    }
+  ],
+  "record": [
+    {
+      "kind": "mark",
+      "reached": [
+        "Your table and answers are in WRITEUP.md"
+      ],
+      "time": "2026-12-20T21:25:33-08:00"
+    }
+  ],
+  "told_the_page": [
+    {
+      "time": "2026-12-20T21:04:05-08:00",
+      "kind": "status",
+      "text": "Waiting while you check the evidence for five claims"
+    }
+  ],
+  "turns": 1
+}
