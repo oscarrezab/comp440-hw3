@@ -37,14 +37,14 @@
     {
       "kind": "asked",
       "text": "Run the agent on the claim",
-      "time": "2026-11-24T00:39:01-06:00"
+      "time": "2026-11-23T22:39:01-08:00"
     },
     {
       "kind": "ran",
       "text": "Ran check.py --method agent",
       "status": "ok",
       "file": "runs/part0/agent-1795502343.json",
-      "time": "2026-11-24T00:39:03-06:00"
+      "time": "2026-11-23T22:39:03-08:00"
     },
     {
       "kind": "said",
@@ -58,39 +58,39 @@
         "The agent's run is saved in runs/part0/",
         "Your answers are in WRITEUP.md"
       ],
-      "time": "2026-11-24T00:39:08-06:00"
+      "time": "2026-11-23T22:39:08-08:00"
     },
     {
       "kind": "asked",
       "text": "Explain what Wikidata is",
-      "time": "2026-11-24T00:51:28-06:00"
+      "time": "2026-11-23T22:51:28-08:00"
     },
     {
       "kind": "asked",
       "text": "Done with Part 0",
-      "time": "2026-11-24T00:52:23-06:00"
+      "time": "2026-11-23T22:52:23-08:00"
     },
     {
       "kind": "ran",
       "text": "Ran grep",
       "status": "ok",
       "file": null,
-      "time": "2026-11-24T00:52:25-06:00"
+      "time": "2026-11-23T22:52:25-08:00"
     }
   ],
   "told_the_page": [
     {
-      "time": "2026-11-24T00:38:42-06:00",
+      "time": "2026-11-23T22:38:42-08:00",
       "kind": "status",
       "text": "Waiting for you to ask for the agent run"
     },
     {
-      "time": "2026-11-24T00:39:03-06:00",
+      "time": "2026-11-23T22:39:03-08:00",
       "kind": "status",
       "text": "Running the agent on the claim"
     },
     {
-      "time": "2026-11-24T00:39:10-06:00",
+      "time": "2026-11-23T22:39:10-08:00",
       "kind": "status",
       "text": "Waiting for your answers in WRITEUP.md"
     }

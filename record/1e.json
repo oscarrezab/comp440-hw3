@@ -1,0 +1,52 @@
+{
+  "step": "1e",
+  "title": "Start the full run, and predict",
+  "session_id": null,
+  "conversations": [
+    "2fa15449-3156-49ac-bd65-32e910a9e3b8"
+  ],
+  "complete": true,
+  "checkpoints": [
+    {
+      "text": "The full run has started",
+      "reached": true
+    },
+    {
+      "text": "Your predictions and answer are in WRITEUP.md",
+      "reached": true
+    }
+  ],
+  "answers": [
+    {
+      "question": "Predict the share of claims each version will get right (its verdict matches the dataset's label), as a percentage. A guess is fine; the reasons are what I grade.",
+      "answer": "No tools | Less than 30% | Less than 10% | Less than 5% | Since it is recovering everything from memory, I expect it to perform very poorly.\nOne search | About 50% | Less than 40% | Less than 20% | Given that it can make one search, it might be able to get the information needed in about half of the scenarios, but then I expect it's performance to drop considerably as more articles are needed.\nAgent | About 65% | Less than 50% | Up to 40% | It should perform better than a single search, since it has some judgement on how to reason and what to look for.",
+      "written_by": "the student"
+    },
+    {
+      "question": "How many lookups will the agent make per claim, on average? Why?",
+      "answer": "Around 7, it is close to the average number of lookups for the 12 development claims.",
+      "written_by": "the student"
+    }
+  ],
+  "record": [
+    {
+      "kind": "ran",
+      "text": "Listed files",
+      "status": "error",
+      "file": null,
+      "reached": [
+        "The full run has started",
+        "Your predictions and answer are in WRITEUP.md"
+      ],
+      "time": "2026-12-20T19:52:50-08:00"
+    }
+  ],
+  "told_the_page": [
+    {
+      "time": "2026-12-20T19:52:50-08:00",
+      "kind": "status",
+      "text": "Waiting for the full run to start"
+    }
+  ],
+  "turns": 2
+}

@@ -43,4 +43,35 @@ def run_agent(claim, client=None, max_steps=MAX_STEPS, lookup=run_tool):
     # also pay attention to whether the loop has reached its limit: a claim that runs out of
     # lookups cannot be decided.
     # ---- your loop goes below this line (step 1a) ----
-    raise NotImplementedError("The loop is not written yet: see step 1a.")
+
+    # Make the initial call to the model.
+    reply = talk.ask()
+    # Start the lookup count as zero.
+    steps = 0
+    # Start a requests count to the number of lookups the model sent in the initial reply.
+    requests = len(reply.lookups)
+
+    # While lookup count plus the requests count is less or equal to the given lookup limit:
+    while steps + requests <= max_steps:
+        # If the reply was an answer, exit the loop.
+        if reply.answer is not None:
+            break
+        # Increase the lookup count by the value of the requests count.
+        steps += requests
+        # Run all the lookups that the model asks for, storing the outputs.
+        outputs = [(call, talk.run(call)) for call in reply.lookups]
+        # Ask the model again, giving the output of the previous lookups.
+        for call, found in outputs:
+            talk.give(call, found)
+        talk.send_results()
+        reply = talk.ask()
+        # Make the requests count equal as the number of lookups the model sent in the last reply,
+        # without including answers in that count.
+        requests = len(reply.lookups)
+
+    # If the final lookup was an answer, return the answer.
+    if reply.answer is not None:
+        return talk.accept(reply.answer, steps)
+    # Else, return an answer with no verdict.
+    else:
+        return talk.stop(RAN_OUT, steps)

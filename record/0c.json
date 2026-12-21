@@ -32,14 +32,14 @@
     {
       "kind": "asked",
       "text": "Run the one-search baseline on the claim",
-      "time": "2026-11-24T00:33:46-06:00"
+      "time": "2026-11-23T22:33:46-08:00"
     },
     {
       "kind": "ran",
       "text": "Ran check.py --method one-search",
       "status": "ok",
       "file": "runs/part0/one-search-1795502029.json",
-      "time": "2026-11-24T00:33:48-06:00"
+      "time": "2026-11-23T22:33:48-08:00"
     },
     {
       "kind": "said",
@@ -53,22 +53,22 @@
         "The one-search baseline's answer is saved in runs/part0/",
         "Your answers are in WRITEUP.md"
       ],
-      "time": "2026-11-24T00:33:53-06:00"
+      "time": "2026-11-23T22:33:53-08:00"
     }
   ],
   "told_the_page": [
     {
-      "time": "2026-11-24T00:33:11-06:00",
+      "time": "2026-11-23T22:33:11-08:00",
       "kind": "status",
       "text": "Waiting for you to ask for the one-search run"
     },
     {
-      "time": "2026-11-24T00:33:48-06:00",
+      "time": "2026-11-23T22:33:48-08:00",
       "kind": "status",
       "text": "Running the one-search baseline on the claim"
     },
     {
-      "time": "2026-11-24T00:33:54-06:00",
+      "time": "2026-11-23T22:33:54-08:00",
       "kind": "status",
       "text": "Waiting for your answers in WRITEUP.md"
     }

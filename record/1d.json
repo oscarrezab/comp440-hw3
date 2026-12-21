@@ -1,0 +1,114 @@
+{
+  "step": "1d",
+  "title": "Write the agent's instructions",
+  "session_id": null,
+  "conversations": [
+    "2fa15449-3156-49ac-bd65-32e910a9e3b8"
+  ],
+  "complete": true,
+  "checkpoints": [
+    {
+      "text": "Your own instructions are in instructions.md, and say: how to break a claim into pieces; when to use wikidata; when to stop; when to answer \"doesn't say\"",
+      "reached": true
+    },
+    {
+      "text": "The second run on your 12 development claims is saved",
+      "reached": true
+    },
+    {
+      "text": "Your answer is in WRITEUP.md",
+      "reached": true
+    }
+  ],
+  "answers": [
+    {
+      "question": "What changed in the agent's traces after you wrote your instructions? Give one claim as an example.",
+      "answer": "Accuracy slightly improved, from 6 matches to 7 matches. My instructions guide the agent for making the claims as specific as possible, not looking for sub-queries when results are not found. For example, it looked for \"Prelude for Clarinet in B-flat major\", but never tried just \"Prelude for Clarinet\", which would have directed it to the composer and perhaps guide towards the correct verdict.\nMy instructions also have no direction to look for relevant queries within the results of the `read`, which could have helped to point to the Carpentaria page in claim about the Port McArthur Tidal Wetlands System",
+      "written_by": "the student"
+    }
+  ],
+  "record": [
+    {
+      "kind": "asked",
+      "text": "I have written the instructions in `instructions.md`",
+      "time": "2026-12-12T19:23:38-08:00"
+    },
+    {
+      "kind": "ran",
+      "text": "Looked at a git diff",
+      "status": "ok",
+      "file": null,
+      "reached": [
+        "Your own instructions are in instructions.md, and say: how to break a claim into pieces; when to use wikidata; when to stop; when to answer \"doesn't say\""
+      ],
+      "time": "2026-12-12T19:23:41-08:00"
+    },
+    {
+      "kind": "asked",
+      "text": "Run the agent on my 12 development claims again",
+      "time": "2026-12-12T19:23:57-08:00"
+    },
+    {
+      "kind": "ran",
+      "text": "Ran evaluate.py data/dev.jsonl --methods agent",
+      "status": "ok",
+      "file": null,
+      "time": "2026-12-12T19:24:01-08:00"
+    },
+    {
+      "kind": "asked",
+      "text": "I got a new API key, retry",
+      "time": "2026-12-20T12:47:13-08:00"
+    },
+    {
+      "kind": "ran",
+      "text": "Ran evaluate.py data/dev.jsonl --methods agent",
+      "status": "ok",
+      "file": null,
+      "reached": [
+        "The second run on your 12 development claims is saved",
+        "Your answer is in WRITEUP.md"
+      ],
+      "time": "2026-12-20T12:47:18-08:00"
+    }
+  ],
+  "told_the_page": [
+    {
+      "time": "2026-12-12T18:50:55-08:00",
+      "kind": "status",
+      "text": "Waiting for your instructions in instructions.md"
+    },
+    {
+      "time": "2026-12-12T19:23:44-08:00",
+      "kind": "checkpoint",
+      "n": 1,
+      "text": "Your own instructions are in instructions.md, and say: how to break a claim into pieces; when to use wikidata; when to stop; when to answer \"doesn't say\""
+    },
+    {
+      "time": "2026-12-12T19:23:44-08:00",
+      "kind": "status",
+      "text": "Instructions saved; waiting for you to ask for the run"
+    },
+    {
+      "time": "2026-12-12T19:24:00-08:00",
+      "kind": "status",
+      "text": "Running the agent with your instructions"
+    },
+    {
+      "time": "2026-12-12T19:24:08-08:00",
+      "kind": "status",
+      "text": "Run failed: API key refused; waiting for a key fix"
+    },
+    {
+      "time": "2026-12-20T12:47:18-08:00",
+      "kind": "status",
+      "text": "Running the agent with your instructions again"
+    },
+    {
+      "time": "2026-12-20T12:48:14-08:00",
+      "kind": "status",
+      "text": "Run saved; waiting for you to compare the runs"
+    }
+  ],
+  "turns": 4
+}

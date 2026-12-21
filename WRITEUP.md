@@ -66,15 +66,31 @@ The Background and an example outline are under 1a on the homework page, and in 
 Write your outline of the loop in the code block: what it remembers, what it repeats, and every way it stops.
 
 ```
+Make the initial call to the model.
+Start the lookup count as zero.
+Start a requests count to the number of lookups the model sent in the initial reply.
+
+While lookup count plus the requests count is less or equal to the given lookup limit:
+    If the reply was an answer, exit the loop.
+    Increase the lookup count by the value of the requests count.
+    Run all the lookups that the model asks for, storing the outputs.
+    Ask the model again, giving the output of the previous lookups.
+    Make the requests count equal as the number of lookups the model sent in the last reply, without including answers in that count.
+
+If the final lookup was an answer, return the answer.
+Else, return an answer with no verdict.
 ```
 
 List each thing your loop remembers from one turn to the next, and say what would go wrong without it.
 
->
+> My look remembers the number of lookups done so far. Without this, the response to a claim could take infinite lookups and would never end.
+> It also remembers any output from a previous ask into the following one. Without this, it would lose context of what tools have been used before and what their output was.
 
 Now open `reference_loop.py` and compare it with your loop. Describe one difference in implementation and the resulting effects on agent behavior.
 
->
+> The agent behavior is the same in both loops, the difference is in the loop structure used.
+> The reference loop adds to the total step counter within an inner `for` loop, while my implementation takes into account the length of the lookups within a reply and adds them to the total step count.
+> My implementation requires exiting the while loop to accpet an answer or stop the talk, while the reference implementation does everything within the loop, which is cleaner.
 
 ## 1b. Be the agent
 
@@ -84,11 +100,20 @@ List your lookups, in order. Ask Claude to paste every column but the last from 
 
 | # | Tool | What you asked for | Why you chose it |
 |---|---|---|---|
-| 1 | | | |
+| 1 | search | "California Club casino owner" | I want to know who owns the casino, maybe I find a page that lists that directly. |
+| 2 | read | "California Club (casino)" | I believe the owner might be listed in the casino's page. |
+| 3 | search | "The Golden Nugget casino owner" | The previous page read this casino, so I'll look up its page next. |
+| 4 | read | "Golden Nugget Las Vegas" | The casino page might have some info on its owner. |
+| 5 | search | "Vic & Anthony's Steakhouse" | Once the previous ideas were supported, now I want to confirm it from the steakhouse's page. |
+| 6 | read | "Vic & Anthony's Stakehouse" | Reading the steakhouse's page, but I had a typo. |
+| 7 | read | "Vic & Anthony's Steakhouse" | Fix the typo from before. |
 
 What is your verdict on the claim, and which sentence or sentences from what you read is it based on?
 
->
+> My verdict is "supported". I based it on the following claims:
+> "Vic & Anthony's is an American steakhouse restaurant chain with locations in Downtown Houston, and inside the Golden Nugget Casinos in Las Vegas, Atlantic City and Lake Charles. Vic & Anthony's is owned and operated by Landry's, Inc.",
+> "The Golden Nugget Las Vegas is a luxury hotel and casino located in downtown Las Vegas, Nevada, United States, on the Fremont Street Experience. The property is owned and operated by Landry's, Inc. It has 2,419 hotel rooms.", and
+> "The California Club was combined into the Golden Nugget shortly after the purchase by Wynn."
 
 ## 1c. Watch the agent work
 
@@ -96,19 +121,20 @@ List the three traces you read closely. At least one should be a claim the agent
 
 | # | Claim (first few words) | Articles | Did it match the dataset's label? | Did it get there for a good reason? Why or why not |
 |---|---|---|---|---|
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
+| 1 | Four operas are among the artist who composed... | 2 | No | Not really, since it misread the second piece of evidence it cited.|
+| 2 | Scotland holds both this landmark and... | 3 | Yes | Yes, because it kept looking for hints of the answer but found none. |
+| 3 | This Singapore freestyle was referenced in the song... | 4 | No | No, it ran out of steps. |
 
 Which trace did you find most interesting, and what did the agent do well or badly in it?
 
->
+> The one about the "Singapore freestyle" was initially hard to read for me, so I was curious about how the agent interpreted it. I think it did a good job in looking for information on the producer and trying to pair Singapore with it. I also thought it was clever to look up Michael Phelps given that he has quite a lot of Olympic medals. 
 
 ## 1d. Write the agent's instructions
 
 What changed in the agent's traces after you wrote your instructions? Give one claim as an example.
 
->
+> Accuracy slightly improved, from 6 matches to 7 matches. My instructions guide the agent for making the claims as specific as possible, not looking for sub-queries when results are not found. For example, it looked for "Prelude for Clarinet in B-flat major", but never tried just "Prelude for Clarinet", which would have directed it to the composer and perhaps guide towards the correct verdict.
+> My instructions also have no direction to look for relevant queries within the results of the `read`, which could have helped to point to the Carpentaria page in claim about the Port McArthur Tidal Wetlands System
 
 ## 1e. Start the full run, and predict
 
@@ -116,13 +142,13 @@ Predict the share of claims each version will get right (its verdict matches the
 
 | Version | 2 articles | 3 articles | 4 articles | Why you think so |
 |---|---|---|---|---|
-| No tools | | | | |
-| One search | | | | |
-| Agent | | | | |
+| No tools | Less than 30% | Less than 10% | Less than 5% | Since it is recovering everything from memory, I expect it to perform very poorly. |
+| One search | About 50% | Less than 40% | Less than 20% | Given that it can make one search, it might be able to get the information needed in about half of the scenarios, but then I expect it's performance to drop considerably as more articles are needed. |
+| Agent | About 65% | Less than 50% | Up to 40% | It should perform better than a single search, since it has some judgement on how to reason and what to look for. |
 
 How many lookups will the agent make per claim, on average? Why?
 
->
+> Around 7, it is close to the average number of lookups for the 12 development claims.
 
 # Part 2: The agent against the baselines
 

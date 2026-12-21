@@ -39,19 +39,19 @@
         "Your name is after Name: at the top of WRITEUP.md",
         "This step's Claude session is started"
       ],
-      "time": "2026-11-24T00:22:48-06:00"
+      "time": "2026-11-23T22:22:48-08:00"
     },
     {
       "kind": "asked",
       "text": "Run the set-up check",
-      "time": "2026-11-24T00:25:02-06:00"
+      "time": "2026-11-23T22:25:02-08:00"
     },
     {
       "kind": "ran",
       "text": "Ran check_setup.py",
       "status": "ok",
       "file": null,
-      "time": "2026-11-24T00:25:03-06:00"
+      "time": "2026-11-23T22:25:03-08:00"
     },
     {
       "kind": "ran",
@@ -61,28 +61,28 @@
       "reached": [
         "The set-up check says everything is ready"
       ],
-      "time": "2026-11-24T00:25:08-06:00"
+      "time": "2026-11-23T22:25:08-08:00"
     }
   ],
   "told_the_page": [
     {
-      "time": "2026-11-24T00:24:43-06:00",
+      "time": "2026-11-23T22:24:43-08:00",
       "kind": "checkpoint",
       "n": 3,
       "text": "This step's Claude session is started"
     },
     {
-      "time": "2026-11-24T00:24:44-06:00",
+      "time": "2026-11-23T22:24:44-08:00",
       "kind": "status",
       "text": "Waiting for .env and your name in WRITEUP.md"
     },
     {
-      "time": "2026-11-24T00:25:03-06:00",
+      "time": "2026-11-23T22:25:03-08:00",
       "kind": "status",
       "text": "Running the set-up check"
     },
     {
-      "time": "2026-11-24T00:25:10-06:00",
+      "time": "2026-11-23T22:25:10-08:00",
       "kind": "status",
       "text": "Set-up done; 0b is next"
     }
